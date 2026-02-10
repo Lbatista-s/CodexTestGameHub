@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Classic Snake</title>
+  <title>Mini Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="/src/assets/game-hub-icon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <div>
-        <h1>Snake</h1>
-        <p class="subtle">Classic grid movement, just the basics.</p>
+      <div class="brand">
+        <img class="brand-icon" src="/src/assets/game-hub-icon.svg" alt="Mini Arcade icon" />
+        <div>
+        <h1>Mini Arcade</h1>
+        <p class="subtle">Snake, Breakout, and Tetris in one shared loop.</p>
+        </div>
       </div>
       <div class="scorebox">
         <div class="label">Score</div>
@@ -19,27 +23,53 @@
       </div>
     </header>
 
+    <section class="hero-clash" aria-label="Arcade clash artwork">
+      <img src="/src/assets/arcade-clash-hero.svg" alt="Snake, Breakout, and Tetris colliding in one arena" />
+    </section>
+
+    <section class="tabs" aria-label="Game selection">
+      <button class="btn tab active" data-game="snake">Snake</button>
+      <button class="btn tab" data-game="breakout">Breakout</button>
+      <button class="btn tab" data-game="tetris">Tetris</button>
+    </section>
+
     <section class="board-wrap">
-      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <canvas id="board" width="400" height="400" aria-label="Arcade board"></canvas>
       <div id="overlay" class="overlay" aria-live="polite"></div>
     </section>
 
     <section class="controls">
       <button id="restart" class="btn">Restart</button>
       <button id="pause" class="btn">Pause</button>
-      <div class="hint">Use arrow keys or WASD. On mobile, use the d-pad below.</div>
+      <div id="hint" class="hint">Snake: arrows/WASD. Space toggles pause.</div>
     </section>
 
     <section class="dpad" aria-label="Mobile controls">
-      <button data-dir="up" class="btn ghost">▲</button>
+      <button data-action="up" class="btn ghost">Up</button>
       <div class="row">
-        <button data-dir="left" class="btn ghost">◀</button>
-        <button data-dir="down" class="btn ghost">▼</button>
-        <button data-dir="right" class="btn ghost">▶</button>
+        <button data-action="left" class="btn ghost">Left</button>
+        <button data-action="action" class="btn ghost">Action</button>
+        <button data-action="right" class="btn ghost">Right</button>
       </div>
+      <button data-action="down" class="btn ghost">Down</button>
+    </section>
+
+    <section class="ai-lab" aria-label="AI image lab">
+      <h2>AI Image Lab</h2>
+      <p class="subtle">Use ChatGPT to suggest what image to create, then generate it for Sora-ready creative work.</p>
+      <div class="lab-grid">
+        <textarea id="idea-input" rows="3" placeholder="Example: I need promo art for the arcade landing page"></textarea>
+        <div class="lab-actions">
+          <button id="suggest-idea" class="btn">Suggest with ChatGPT</button>
+          <button id="generate-image" class="btn">Generate Image</button>
+        </div>
+      </div>
+      <div id="idea-result" class="idea-result"></div>
+      <img id="generated-image" class="generated-image" alt="Generated output" />
     </section>
   </main>
 
-  <script type="module" src="/src/game.js"></script>
+  <script type="module" src="/src/arcade.js"></script>
+  <script type="module" src="/src/ai-lab.js"></script>
 </body>
 </html>

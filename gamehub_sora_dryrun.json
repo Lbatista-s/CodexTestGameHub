@@ -1,0 +1,10 @@
+{
+  "dry_run": true,
+  "request": {
+    "endpoint": "/v1/videos",
+    "model": "sora-2",
+    "prompt": "Primary request: animated fictional user enjoying a game hub webpage",
+    "seconds": "4",
+    "size": "1280x720"
+  }
+}

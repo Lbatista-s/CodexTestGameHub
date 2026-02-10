@@ -1,11 +1,10 @@
 :root {
-  --bg: #f3f1ec;
-  --ink: #1c1b18;
-  --muted: #6b665c;
-  --panel: #ffffff;
-  --line: #ded9cf;
-  --accent: #3b6b5b;
-  --danger: #b23b3b;
+  --bg: #0b1323;
+  --ink: #e6eefb;
+  --muted: #9ab0cf;
+  --panel: rgba(10, 19, 35, 0.82);
+  --line: rgba(125, 154, 201, 0.4);
+  --danger: #ff9f8a;
 }
 
 * {
@@ -15,16 +14,20 @@
 body {
   margin: 0;
   font-family: "Georgia", "Times New Roman", serif;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(10, 18, 34, 0.78), rgba(10, 18, 34, 0.78)), url("/src/assets/game-hub-bg.svg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--ink);
 }
 
 .app {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   padding: 24px 16px 40px;
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .topbar {
@@ -34,10 +37,23 @@ body {
   gap: 16px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(3, 10, 22, 0.4);
+}
+
 h1 {
   margin: 0;
   font-size: 2rem;
-  letter-spacing: 0.5px;
 }
 
 .subtle {
@@ -48,6 +64,7 @@ h1 {
 .scorebox {
   padding: 10px 16px;
   background: var(--panel);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--line);
   border-radius: 8px;
   min-width: 110px;
@@ -57,7 +74,6 @@ h1 {
 .scorebox .label {
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
   color: var(--muted);
 }
 
@@ -66,8 +82,31 @@ h1 {
   font-weight: 700;
 }
 
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-clash {
+  background: var(--panel);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.hero-clash img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
 .board-wrap {
   background: var(--panel);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px;
@@ -79,7 +118,7 @@ h1 {
 #board {
   width: min(90vw, 420px);
   height: min(90vw, 420px);
-  background: #faf9f6;
+  background: #eef5ff;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -89,47 +128,54 @@ h1 {
   inset: 16px;
   display: grid;
   place-items: center;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: var(--danger);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms ease;
   border-radius: 8px;
   text-align: center;
   padding: 12px;
+  transition: opacity 100ms ease;
 }
 
 .overlay.show {
   opacity: 1;
-  pointer-events: auto;
 }
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .btn {
   border: 1px solid var(--ink);
   background: var(--ink);
-  color: var(--bg);
+  color: #07111f;
   padding: 8px 14px;
   border-radius: 999px;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
-.btn.ghost {
+.btn.tab {
   background: transparent;
   color: var(--ink);
   border-color: var(--line);
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn.tab.active {
+  background: var(--ink);
+  color: #07111f;
+  border-color: var(--ink);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
 }
 
 .hint {
@@ -148,6 +194,55 @@ h1 {
 .dpad .row {
   display: flex;
   gap: 10px;
+}
+
+.ai-lab {
+  background: var(--panel);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.ai-lab h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.lab-grid {
+  display: grid;
+  gap: 8px;
+}
+
+#idea-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.lab-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.idea-result {
+  color: var(--muted);
+  font-size: 0.95rem;
+  min-height: 24px;
+}
+
+.generated-image {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: none;
 }
 
 @media (max-width: 640px) {

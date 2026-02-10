@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Game Hub Background</title>
+  <desc id="desc">Layered arcade-inspired gradient background with grid and glow elements.</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.5" stop-color="#111827"/>
+      <stop offset="1" stop-color="#164e63"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 220) rotate(6) scale(520 380)">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1520 840) rotate(6) scale(640 440)">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#67e8f9" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <g opacity="0.4" stroke="#a5f3fc" stroke-width="2" fill="none">
+    <path d="M0 920C320 760 540 760 840 860C1160 964 1410 940 1920 700"/>
+    <path d="M0 980C330 800 620 820 920 900C1240 988 1520 980 1920 780" opacity="0.55"/>
+  </g>
+
+  <g opacity="0.7" fill="#f0f9ff">
+    <circle cx="270" cy="130" r="2"/>
+    <circle cx="620" cy="260" r="2"/>
+    <circle cx="890" cy="170" r="2"/>
+    <circle cx="1190" cy="300" r="2"/>
+    <circle cx="1470" cy="200" r="2"/>
+    <circle cx="1730" cy="340" r="2"/>
+  </g>
+</svg>

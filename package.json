@@ -1,0 +1,10 @@
+{
+  "name": "codex-test-game-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test src/games/*.test.js"
+  }
+}

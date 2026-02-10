@@ -1,0 +1,85 @@
+<svg width="1400" height="760" viewBox="0 0 1400 760" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Arcade clash between Snake, Breakout, and Tetris</title>
+  <desc id="desc">A dramatic retro illustration showing a snake, a breakout paddle and ball, and falling tetris blocks colliding in one arena.</desc>
+  <defs>
+    <linearGradient id="bg" x1="160" y1="90" x2="1250" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F4E8"/>
+      <stop offset="1" stop-color="#E7DFCF"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 390) rotate(90) scale(300 520)">
+      <stop stop-color="#FFF9EB" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFF9EB" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.03"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="760" fill="url(#bg)"/>
+  <ellipse cx="700" cy="390" rx="500" ry="270" fill="url(#halo)"/>
+
+  <g opacity="0.18" filter="url(#soft)">
+    <circle cx="460" cy="270" r="84" fill="#FFB38A"/>
+    <circle cx="940" cy="500" r="88" fill="#A7B8FF"/>
+    <circle cx="790" cy="220" r="72" fill="#9AE8B8"/>
+  </g>
+
+  <g opacity="0.85">
+    <rect x="205" y="132" width="990" height="496" rx="26" stroke="#1C1B18" stroke-width="3" stroke-dasharray="10 10"/>
+  </g>
+
+  <g transform="translate(275 145)">
+    <rect x="0" y="0" width="840" height="460" rx="22" fill="#FBF8F0" stroke="#1C1B18" stroke-width="4"/>
+
+    <g transform="translate(506 26) rotate(15)">
+      <rect x="0" y="0" width="98" height="98" rx="10" fill="#E7533A" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="100" y="0" width="98" height="98" rx="10" fill="#E7533A" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="100" y="100" width="98" height="98" rx="10" fill="#E7533A" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="200" y="100" width="98" height="98" rx="10" fill="#E7533A" stroke="#1C1B18" stroke-width="4"/>
+    </g>
+
+    <g transform="translate(510 166) rotate(-12)">
+      <rect x="0" y="0" width="98" height="98" rx="10" fill="#3D7BFF" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="100" y="0" width="98" height="98" rx="10" fill="#3D7BFF" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="200" y="0" width="98" height="98" rx="10" fill="#3D7BFF" stroke="#1C1B18" stroke-width="4"/>
+      <rect x="300" y="0" width="98" height="98" rx="10" fill="#3D7BFF" stroke="#1C1B18" stroke-width="4"/>
+    </g>
+
+    <g transform="translate(70 58)">
+      <rect x="0" y="0" width="140" height="28" rx="14" fill="#1C1B18"/>
+      <rect x="164" y="0" width="110" height="28" rx="14" fill="#1C1B18"/>
+      <rect x="294" y="0" width="74" height="28" rx="14" fill="#1C1B18"/>
+      <rect x="96" y="40" width="140" height="28" rx="14" fill="#1C1B18"/>
+      <rect x="252" y="40" width="110" height="28" rx="14" fill="#1C1B18"/>
+    </g>
+
+    <g>
+      <path d="M154 352C154 328 172 310 196 310H330C360 310 384 286 384 256V246C384 222 402 204 426 204H478C502 204 520 186 520 162V156" stroke="#2CA463" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="521" cy="149" r="28" fill="#2CA463" stroke="#1C1B18" stroke-width="4"/>
+      <circle cx="530" cy="139" r="4" fill="#1C1B18"/>
+    </g>
+
+    <g>
+      <rect x="156" y="376" width="260" height="28" rx="14" fill="#1C1B18"/>
+      <circle cx="444" cy="356" r="19" fill="#D65A46" stroke="#1C1B18" stroke-width="4"/>
+      <path d="M462 344L594 256" stroke="#D65A46" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/>
+      <path d="M588 248L610 255L599 275" stroke="#D65A46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g opacity="0.88">
+      <path d="M596 268L618 292" stroke="#1C1B18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M619 268L595 292" stroke="#1C1B18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M576 290L598 314" stroke="#1C1B18" stroke-width="5" stroke-linecap="round"/>
+      <path d="M599 290L575 314" stroke="#1C1B18" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <rect width="1400" height="760" filter="url(#grain)"/>
+</svg>
