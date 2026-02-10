@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classic Snake</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Snake</h1>
+        <p class="subtle">Classic grid movement, just the basics.</p>
+      </div>
+      <div class="scorebox">
+        <div class="label">Score</div>
+        <div id="score" class="score">0</div>
+      </div>
+    </header>
+
+    <section class="board-wrap">
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div id="overlay" class="overlay" aria-live="polite"></div>
+    </section>
+
+    <section class="controls">
+      <button id="restart" class="btn">Restart</button>
+      <button id="pause" class="btn">Pause</button>
+      <div class="hint">Use arrow keys or WASD. On mobile, use the d-pad below.</div>
+    </section>
+
+    <section class="dpad" aria-label="Mobile controls">
+      <button data-dir="up" class="btn ghost">▲</button>
+      <div class="row">
+        <button data-dir="left" class="btn ghost">◀</button>
+        <button data-dir="down" class="btn ghost">▼</button>
+        <button data-dir="right" class="btn ghost">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>
